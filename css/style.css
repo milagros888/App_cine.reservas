@@ -1,0 +1,90 @@
+/* ==========================================================
+   cinePRO - Estilos Personalizados Complementarios (Tailwind CSS)
+   Mantiene el CSS conciso y delega el diseño a utilidades.
+   ========================================================== */
+
+/* Fondo ambiental sutil */
+body::before {
+  content: '';
+  position: fixed;
+  top: -150px;
+  right: -100px;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(135, 59, 204, 0.15) 0%, rgba(11, 15, 25, 0) 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  bottom: -150px;
+  left: -100px;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, rgba(11, 15, 25, 0) 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Efectos de sombra y brillo cinePRO */
+.shadow-glow {
+  box-shadow: 0 0 20px var(--color-primary-glow);
+}
+
+.shadow-glow-sm {
+  box-shadow: 0 0 12px var(--color-primary-glow);
+}
+
+/* Ticket de Cine: Muescas de corte circular laterales */
+.ticket-cutout {
+  position: relative;
+}
+
+.ticket-cutout::before,
+.ticket-cutout::after {
+  content: '';
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  background-color: rgba(0, 0, 0, 0.85);
+  border-radius: 50%;
+  top: -12px;
+}
+
+.ticket-cutout::before { left: -12px; }
+.ticket-cutout::after { right: -12px; }
+
+/* Simulación de Código de Barras */
+.ticket-barcode {
+  height: 44px;
+  background: repeating-linear-gradient(
+    90deg,
+    #ffffff 0px,
+    #ffffff 2px,
+    transparent 2px,
+    transparent 5px,
+    #ffffff 5px,
+    #ffffff 9px,
+    transparent 9px,
+    transparent 11px,
+    #ffffff 11px,
+    #ffffff 12px,
+    transparent 12px,
+    transparent 15px
+  );
+  width: 80%;
+  margin: 0 auto;
+  opacity: 0.85;
+}
+
+/* Animación de entrada de toast */
+@keyframes slideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+.animate-slide-in {
+  animation: slideIn 0.3s ease forwards;
+}

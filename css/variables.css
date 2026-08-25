@@ -1,0 +1,9 @@
+:root {
+  /* Paleta Principal cinePRO */
+  --color-primary: #873bcc;
+  --color-primary-hover: #752dbb;
+  --color-primary-glow: rgba(135, 59, 204, 0.4);
+  --bg-main: #0b0f19;
+  --bg-card: #131a2a;
+  --bg-surface: #1e293b;
+}

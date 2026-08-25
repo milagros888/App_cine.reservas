@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <!-- SEO & Metadatos -->
+  <title>cinePRO · Reserva de Entradas de Cine</title>
+  <meta name="description" content="Simulador interactivo de reserva y compra de entradas para funciones de cine con cinePRO. Cartelera, horarios en vivo y emisión de tickets digitales." />
+  <meta name="author" content="Milagros - Taller de IA AppDirect × Empujar" />
+
+  <!-- Tipografías Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f6f2fc',
+              100: '#ede3f9',
+              200: '#dccef4',
+              300: '#c2abec',
+              400: '#a37ee1',
+              500: '#873bcc', /* Violeta cinePRO principal */
+              600: '#752dbb',
+              700: '#61239f',
+              800: '#511f82',
+              900: '#431c6a',
+            },
+            dark: {
+              950: '#0b0f19',
+              900: '#131a2a',
+              800: '#1e293b',
+              700: '#27354f',
+            }
+          },
+          fontFamily: {
+            heading: ['Outfit', 'sans-serif'],
+            body: ['Montserrat', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Estilos CSS Específicos & Variables -->
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="bg-dark-950 text-slate-100 font-body min-h-screen relative overflow-x-hidden antialiased">
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-dark-950/85 border-b border-white/10 py-4 transition-all">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex justify-between items-center">
+      <a href="#" class="flex items-center gap-2 text-white no-underline group" id="navBrand">
+        <span class="text-2xl text-brand-500 transition-transform group-hover:scale-110">🎬</span>
+        <span class="font-heading text-2xl font-extrabold tracking-tight">cine<span class="text-brand-500">PRO</span></span>
+      </a>
+      <div class="bg-brand-500/10 text-brand-400 border border-brand-500/30 px-3 py-1 rounded-full text-xs font-semibold flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-brand-500 animate-pulse"></span>
+        <span>Funciones de Hoy</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+    
+    <!-- Hero Banner -->
+    <section class="text-center py-10 sm:py-14">
+      <span class="inline-block bg-dark-800 text-brand-400 border border-white/10 px-4 py-1 rounded-full text-xs font-bold tracking-wider uppercase mb-4">
+        ✨ Experiencia Cinematográfica
+      </span>
+      <h1 class="font-heading text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-4 bg-gradient-to-r from-white via-slate-200 to-brand-400 bg-clip-text text-transparent">
+        Tu Lugar en la Pantalla Grande
+      </h1>
+      <p class="max-w-2xl mx-auto text-slate-400 text-base sm:text-lg">
+        Descubre los mejores estrenos, selecciona tu función preferida y asegura tus entradas en segundos con tu ticket digital en <strong class="text-brand-400">cinePRO</strong>.
+      </p>
+    </section>
+
+    <!-- Controles: Filtros y Búsqueda -->
+    <div class="bg-dark-900 border border-white/10 p-4 rounded-xl flex flex-wrap justify-between items-center gap-4 mb-10 shadow-lg">
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar por categoría">
+        <button class="filter-btn active bg-brand-500 text-white border border-brand-500 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all shadow-glow-sm cursor-pointer" data-genre="all" type="button">Todas</button>
+        <button class="filter-btn bg-dark-800 text-slate-300 border border-white/10 hover:border-white/20 hover:text-white px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer" data-genre="Ciencia Ficción" type="button">Ciencia Ficción</button>
+        <button class="filter-btn bg-dark-800 text-slate-300 border border-white/10 hover:border-white/20 hover:text-white px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer" data-genre="Animación" type="button">Animación</button>
+        <button class="filter-btn bg-dark-800 text-slate-300 border border-white/10 hover:border-white/20 hover:text-white px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer" data-genre="Drama" type="button">Drama</button>
+      </div>
+      <div class="relative flex-1 min-w-[220px] max-w-xs">
+        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm">🔍</span>
+        <input type="text" id="searchInput" placeholder="Buscar película..." class="w-full bg-dark-800 border border-white/10 text-white pl-9 pr-4 py-2 rounded-full text-sm outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/30 transition-all font-body" aria-label="Buscar película" />
+      </div>
+    </div>
+
+    <!-- ================= CARTELERA DE PELÍCULAS (HU1) ================= -->
+    <section id="cartelera" class="mb-14">
+      <div class="flex justify-between items-end mb-6">
+        <div>
+          <h2 class="font-heading text-2xl sm:text-3xl font-bold flex items-center gap-3">
+            <span class="w-1.5 h-6 bg-brand-500 rounded-full inline-block"></span>
+            En Cartelera
+          </h2>
+          <p class="text-slate-400 text-sm mt-1">Selecciona una película para ver sus funciones y reservar</p>
+        </div>
+      </div>
+
+      <!-- Grid de Películas -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="moviesGrid">
+        <!-- Renderizado dinámico desde js/app.js -->
+      </div>
+    </section>
+
+    <!-- ================= PANEL DE RESERVA (HU2 & HU3) ================= -->
+    <section class="scroll-mt-24 bg-gradient-to-br from-dark-900 to-dark-800 border border-white/10 rounded-2xl p-6 sm:p-8 mb-16 shadow-2xl relative overflow-hidden" id="bookingSection">
+      
+      <!-- Barra decorativa superior -->
+      <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-brand-500 via-indigo-500 to-brand-400"></div>
+
+      <!-- Estado Vacío (Sin película seleccionada) -->
+      <div class="text-center py-10 px-4" id="bookingEmptyState">
+        <div class="text-5xl text-brand-500 mb-3 animate-bounce">🎟️</div>
+        <h3 class="font-heading text-xl sm:text-2xl font-bold mb-2">Elige una película para comenzar tu reserva</h3>
+        <p class="text-slate-400 max-w-md mx-auto text-sm sm:text-base">
+          Haz clic en cualquier película de la cartelera superior para elegir tu horario, seleccionar tus entradas y emitir tu comprobante en cinePRO.
+        </p>
+      </div>
+
+      <!-- Estado Activo (Película seleccionada) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8" id="bookingActiveContent" style="display: none;">
+        
+        <!-- Columna Izquierda: Vista Previa de la Película -->
+        <div class="lg:col-span-5 bg-dark-950/60 border border-white/10 rounded-xl p-5 flex flex-col sm:flex-row gap-4 items-center sm:items-start text-center sm:text-left">
+          <img src="" alt="" id="previewPoster" class="w-32 h-48 object-cover rounded-lg shadow-lg flex-shrink-0" />
+          <div class="flex flex-col justify-center flex-1">
+            <span class="text-xs font-bold text-brand-400 uppercase tracking-wider" id="previewGenre">Género</span>
+            <h3 class="font-heading text-xl sm:text-2xl font-bold my-1 text-white" id="previewTitle">Título de la Película</h3>
+            <div class="flex flex-wrap gap-2 my-2 justify-center sm:justify-start">
+              <span class="bg-dark-800 text-slate-300 text-xs px-2.5 py-1 rounded-md border border-white/10" id="previewDuration">⏱ 120 min</span>
+              <span class="bg-dark-800 text-slate-300 text-xs px-2.5 py-1 rounded-md border border-white/10" id="previewRating">🔞 ATP</span>
+              <span class="bg-dark-800 text-slate-300 text-xs px-2.5 py-1 rounded-md border border-white/10" id="previewHall">🎬 Sala IMAX</span>
+            </div>
+            <button class="mt-2 text-xs text-slate-400 hover:text-brand-400 border border-dashed border-white/20 hover:border-brand-500/50 py-1.5 px-3 rounded-md transition-all self-center sm:self-start cursor-pointer" id="btnChangeMovie" type="button">
+              ← Cambiar de película
+            </button>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Controles de Horarios y Entradas -->
+        <div class="lg:col-span-7 flex flex-col gap-6">
+          
+          <!-- Paso 1: Elegir Horario (HU2) -->
+          <div>
+            <label class="font-heading font-bold text-sm sm:text-base flex items-center gap-2 mb-3">
+              <span class="w-6 h-6 rounded-full bg-brand-500 text-white inline-flex items-center justify-center text-xs font-bold">1</span>
+              <span>Selecciona un Horario y Formato</span>
+            </label>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3" id="schedulesGrid">
+              <!-- Horarios dinámicos -->
+            </div>
+          </div>
+
+          <!-- Paso 2: Cantidad de Entradas y Resumen (HU3) -->
+          <div>
+            <label class="font-heading font-bold text-sm sm:text-base flex items-center gap-2 mb-3">
+              <span class="w-6 h-6 rounded-full bg-brand-500 text-white inline-flex items-center justify-center text-xs font-bold">2</span>
+              <span>Cantidad de Entradas</span>
+            </label>
+            <div class="bg-dark-950/40 border border-white/10 p-4 rounded-xl flex flex-col sm:flex-row justify-between items-center gap-4">
+              <div class="flex items-center gap-3">
+                <button class="w-10 h-10 rounded-lg bg-dark-800 hover:bg-brand-500 hover:text-white border border-white/10 text-white font-bold text-lg flex items-center justify-center transition-all disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer" id="btnDecrease" type="button" aria-label="Disminuir cantidad">-</button>
+                <span class="font-heading text-2xl font-bold w-10 text-center text-white" id="qtyDisplay">1</span>
+                <button class="w-10 h-10 rounded-lg bg-dark-800 hover:bg-brand-500 hover:text-white border border-white/10 text-white font-bold text-lg flex items-center justify-center transition-all cursor-pointer" id="btnIncrease" type="button" aria-label="Aumentar cantidad">+</button>
+              </div>
+              <div class="text-center sm:text-right">
+                <span class="block text-xs text-slate-400 uppercase tracking-wider">Total a abonar</span>
+                <span class="font-heading text-2xl sm:text-3xl font-extrabold text-brand-400" id="summaryTotal">$ 0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Botón de Confirmación -->
+          <button class="w-full py-3.5 px-6 bg-brand-500 hover:bg-brand-600 text-white font-heading font-bold text-lg rounded-xl shadow-glow transition-all transform hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer" id="btnConfirm" type="button">
+            <span>Confirmar Reserva</span>
+            <span class="text-xl">→</span>
+          </button>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= MODAL: TICKET DE CINE DIGITAL (HU3) ================= -->
+  <div class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300" id="ticketModal" role="dialog" aria-modal="true" aria-labelledby="ticketTitle">
+    <div class="max-w-md w-full transform translate-y-6 transition-transform duration-300 modal-card">
+      <div class="bg-dark-900 border border-white/15 rounded-2xl shadow-2xl overflow-hidden relative">
+        
+        <!-- Cabecera del Ticket -->
+        <div class="bg-gradient-to-r from-dark-800 to-dark-900 p-6 text-center border-b border-dashed border-white/20 relative">
+          <div class="inline-flex items-center gap-1.5 bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 px-3 py-1 rounded-full text-xs font-bold mb-3">
+            <span>✓</span>
+            <span>¡Reserva Confirmada!</span>
+          </div>
+          <h3 class="font-heading text-2xl font-extrabold text-white" id="ticketTitle">Ticket Digital cinePRO</h3>
+          <div class="text-xs text-slate-400 tracking-widest mt-1">CÓDIGO: <strong id="ticketCode" class="text-brand-400">CIN-0000-A</strong></div>
+        </div>
+
+        <!-- Cuerpo del Ticket -->
+        <div class="p-6 flex flex-col gap-5">
+          <div class="flex items-center gap-3">
+            <img src="" alt="" id="ticketPosterMini" class="w-14 h-20 object-cover rounded-md flex-shrink-0" />
+            <div>
+              <h4 class="font-heading text-lg font-bold text-white leading-tight" id="ticketMovieName">Nombre de la Película</h4>
+              <span class="text-xs font-semibold text-brand-400" id="ticketMovieGenre">Género</span>
+            </div>
+          </div>
+
+          <!-- Desglose de Datos de la Función -->
+          <div class="grid grid-cols-2 gap-3 bg-dark-950/60 p-4 rounded-xl border border-white/5">
+            <div>
+              <span class="block text-[11px] text-slate-400 uppercase tracking-wider">Horario</span>
+              <span class="font-bold text-sm text-white" id="ticketTime">19:00 hs</span>
+            </div>
+            <div>
+              <span class="block text-[11px] text-slate-400 uppercase tracking-wider">Sala</span>
+              <span class="font-bold text-sm text-white" id="ticketHall">Sala 1</span>
+            </div>
+            <div>
+              <span class="block text-[11px] text-slate-400 uppercase tracking-wider">Formato</span>
+              <span class="font-bold text-sm text-white" id="ticketFormat">2D Doblada</span>
+            </div>
+            <div>
+              <span class="block text-[11px] text-slate-400 uppercase tracking-wider">Butacas</span>
+              <span class="font-bold text-sm text-white" id="ticketSeats">D4, D5</span>
+            </div>
+            <div>
+              <span class="block text-[11px] text-slate-400 uppercase tracking-wider">Entradas</span>
+              <span class="font-bold text-sm text-white" id="ticketQty">2 entradas</span>
+            </div>
+            <div>
+              <span class="block text-[11px] text-slate-400 uppercase tracking-wider">Total Pagado</span>
+              <span class="font-bold text-sm text-brand-400" id="ticketTotal">$ 0</span>
+            </div>
+          </div>
+
+          <!-- Muescas de ticket -->
+          <div class="ticket-cutout my-1 flex items-center justify-center">
+            <div class="w-full border-b-2 border-dashed border-white/20"></div>
+          </div>
+
+          <!-- Código de barras simulado -->
+          <div class="text-center py-1">
+            <div class="ticket-barcode"></div>
+            <div class="font-mono text-xs text-slate-400 tracking-widest mt-2" id="ticketBarcodeNum">CIN-0000-A</div>
+          </div>
+
+          <!-- Acciones del Ticket -->
+          <div class="flex gap-3 mt-1">
+            <button class="flex-1 py-3 px-4 rounded-lg bg-dark-800 hover:bg-dark-700 text-slate-200 border border-white/10 font-bold text-sm transition-all cursor-pointer" id="btnPrintTicket" type="button">
+              🖨️ Imprimir / Guardar
+            </button>
+            <button class="flex-1 py-3 px-4 rounded-lg bg-brand-500 hover:bg-brand-600 text-white font-bold text-sm shadow-glow-sm transition-all cursor-pointer" id="btnNewBooking" type="button">
+              🍿 Nueva Reserva
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Contenedor de notificaciones flotantes -->
+  <div class="fixed bottom-6 right-6 z-50 flex flex-col gap-3" id="toastContainer"></div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="border-t border-white/10 py-8 bg-dark-950/90 mt-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-wrap justify-between items-center gap-4">
+      <div>
+        <div class="font-heading text-lg font-bold">cine<span class="text-brand-500">PRO</span></div>
+        <p class="text-slate-400 text-xs mt-1">Proyecto práctico de simulación de reservas de cine para portfolio personal.</p>
+      </div>
+      <div class="bg-dark-800 text-slate-300 border border-white/10 px-4 py-1.5 rounded-full text-xs font-medium">
+        🚀 Taller de IA · AppDirect × Empujar
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
